@@ -9,7 +9,7 @@ public static class PlayerPrefsManager
         PlayerPrefs.DeleteKey("GodMode");
         PlayerPrefs.DeleteKey("PussyMode");
         //ACT I
-        PlayerPrefs.DeleteKey("NumberOfFalls_London");
+        PlayerPrefs.DeleteKey("NumberOfFalls_Act1");
         PlayerPrefs.DeleteKey("NumberOfJumps_Act1");
         PlayerPrefs.DeleteKey("Timer_London");
         PlayerPrefs.DeleteKey("Timer_Brecus");
@@ -18,12 +18,14 @@ public static class PlayerPrefsManager
         PlayerPrefs.DeleteKey("HasASavedGame");
         PlayerPrefs.DeleteKey("LondonVoiceLinesJ"); //?
         PlayerPrefs.DeleteKey("LondonVoiceLinesArray"); //?
-        PlayerPrefs.DeleteKey("Brecus_BeatenWithPussy");
+        PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Brecus");
+        PlayerPrefs.DeleteKey("NumberOfDeath");
         //ACT II
-        PlayerPrefs.DeleteKey("Mole_BeatenWithPussy");
+        PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Mole");
+        PlayerPrefs.DeleteKey("NumberOfDeath_Mole");
         PlayerPrefs.DeleteKey("HunterPositionX_Birmingham");
         PlayerPrefs.DeleteKey("HunterPositionY_Birmingham");
-        PlayerPrefs.DeleteKey("NumberOfFalls_Birmingham");
+        PlayerPrefs.DeleteKey("NumberOfFalls_Act2");
         PlayerPrefs.DeleteKey("NumberOfJumps_Act2");
         PlayerPrefs.DeleteKey("Timer_Birmingham");
         PlayerPrefs.DeleteKey("Timer_Mole");
@@ -59,7 +61,7 @@ public static class PlayerPrefsManager
         PlayerPrefs.DeleteKey("Timer_Birmingham");
         PlayerPrefs.DeleteKey("HunterPositionX_Birmingham");
         PlayerPrefs.DeleteKey("HunterPositionY_Birmingham");
-        PlayerPrefs.DeleteKey("NumberOfFalls_Birmingham");
+        PlayerPrefs.DeleteKey("NumberOfFalls_Act2");
         PlayerPrefs.DeleteKey("NumberOfJumps_Act2");
         PlayerPrefs.Save();
     }
@@ -70,7 +72,7 @@ public static class PlayerPrefsManager
         PlayerPrefs.DeleteKey("PussyMode");
         PlayerPrefs.DeleteKey("NumberOfDeath_Mole");
         PlayerPrefs.DeleteKey("MoleFirstTime");
-        PlayerPrefs.DeleteKey("Mole_BeatenWithPussy");        
+        PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Mole");
         PlayerPrefs.DeleteKey("Timer_Mole");
         PlayerPrefs.DeleteKey("GodMode");
         PlayerPrefs.Save();

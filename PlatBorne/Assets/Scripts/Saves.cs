@@ -17,7 +17,7 @@ public class Saves : MonoBehaviour
         PlayerPrefs.DeleteKey("GodMode");
         PlayerPrefs.DeleteKey("PussyMode");
         //ACT I
-        PlayerPrefs.DeleteKey("NumberOfFalls_London");
+        PlayerPrefs.DeleteKey("NumberOfFalls_Act1");
         PlayerPrefs.DeleteKey("NumberOfJumps_Act1");
         PlayerPrefs.DeleteKey("Timer_London");
         PlayerPrefs.DeleteKey("Timer_Brecus");
@@ -28,12 +28,12 @@ public class Saves : MonoBehaviour
         PlayerPrefs.DeleteKey("HasASavedGame");
         PlayerPrefs.DeleteKey("LondonVoiceLinesJ");
         PlayerPrefs.DeleteKey("LondonVoiceLinesArray");
-        PlayerPrefs.DeleteKey("Brecus_BeatenWithPussy");
+        PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Brecus");
         //ACT II
-        PlayerPrefs.DeleteKey("Mole_BeatenWithPussy");
+        PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Mole");
         PlayerPrefs.DeleteKey("HunterPositionX_Birmingham");
         PlayerPrefs.DeleteKey("HunterPositionY_Birmingham");
-        PlayerPrefs.DeleteKey("NumberOfFalls_Birmingham");
+        PlayerPrefs.DeleteKey("NumberOfFalls_Act2");
         PlayerPrefs.DeleteKey("NumberOfJumps_Act2");
         PlayerPrefs.DeleteKey("Timer_Birmingham");
         PlayerPrefs.DeleteKey("Timer_Mole");
@@ -56,7 +56,6 @@ public class Saves : MonoBehaviour
                 }
             default: break;
         }
-        PlayerPrefs.Save();
     }
     public Vector3 LoadMovement(Vector3 beforeMovement)
     {
@@ -169,7 +168,7 @@ public class Saves : MonoBehaviour
         else
         {
             int temp = PlayerPrefs.GetInt("FishInventory", 0);
-            PlayerPrefs.SetInt("FishInventory", temp++);
+            PlayerPrefs.SetInt("FishInventory", temp + 1);
         }
         PlayerPrefs.Save();
     }

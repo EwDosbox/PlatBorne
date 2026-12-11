@@ -34,7 +34,7 @@ class Cutscene_EndGameStats : MonoBehaviour
     void Start()
     {
         writerData = new string[numberOfStrings];
-        writerData[0] = PlayerPrefs.GetInt("NumberOfFalls_London").ToString();
+        writerData[0] = PlayerPrefs.GetInt("NumberOfFalls_Act1").ToString();
         writerData[1] = PlayerPrefs.GetInt("NumberOfJumps_Act1").ToString();
         writerData[2] = PlayerPrefs.GetInt("NumberOfDeath").ToString();
         writerData[3] = TimeConvertor(PlayerPrefs.GetFloat("Timer_London"));
@@ -57,8 +57,9 @@ class Cutscene_EndGameStats : MonoBehaviour
                 StartCoroutine("TypeWriterData");
             }
         }
-        else
+        else if (i == numberOfStrings)
         {
+            i++;
             StartCoroutine(FadeOutCanvas(canvasGroup, 2));
         }
         //continue

@@ -91,6 +91,6 @@ public class GoodEnding : MonoBehaviour
 
             yield return null;
         }
-        canvasGroup.alpha = 0f;
+        fadeshit.alpha = 0f;
     }
 }

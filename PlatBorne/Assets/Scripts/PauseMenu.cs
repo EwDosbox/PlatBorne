@@ -42,6 +42,7 @@ public class PauseMenu : MonoBehaviour
         settingsMenu.SetActive(false);
         GameIsPaused = true;
         IsInSettings = false;
+        Time.timeScale = 0f;
     }
 
     public void ResumeGame()
@@ -51,6 +52,7 @@ public class PauseMenu : MonoBehaviour
         settingsMenu.SetActive(false);
         GameIsPaused = false;
         IsInSettings = false;
+        Time.timeScale = 1f;
     }
 
     public void OpenSettingsMenu()
@@ -74,6 +76,7 @@ public class PauseMenu : MonoBehaviour
         PlayClick();
         GameIsPaused = false;
         IsInSettings = false;
+        Time.timeScale = 1f;
         SceneManager.LoadScene(0);
     }
 

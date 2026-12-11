@@ -12,7 +12,7 @@ public class LevelLondon : MonoBehaviour
     void Start()
     {
         PlayerPrefs.SetString("Level", "london");
-        londonTimer.Equals(save.TimerLoad(1));
+        londonTimer = save.TimerLoad(1);
     }
     void Update()
     {

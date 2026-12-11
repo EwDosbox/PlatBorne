@@ -21,6 +21,7 @@ public class platforms : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (!collision.CompareTag("Player")) return;
         player = FindFirstObjectByType<PlayerScript>();
         player.MovePlayer(0, 2);
     }

@@ -180,6 +180,8 @@ public class PlayerInputScript : MonoBehaviour
             jumpIsPressed = true;
         }
 
+        if (context.canceled && isPlayerInAir) { wantsToJump = false; jumpIsPressed = false; } //released jump after walking off a ledge
+
         if (context.canceled && !isPlayerInAir && !hasJumped && wantsToJump)
         {
             wantsToJump = false;

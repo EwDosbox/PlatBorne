@@ -213,7 +213,7 @@ public class Mole_Bossfight : MonoBehaviour
         {
             BossHit();
         }
-        if (phase == 2)
+        if (collision.gameObject.CompareTag("Player") && phase == 2)
         {
             playerHealth.PlayerDamage();
         }
@@ -281,7 +281,7 @@ public class Mole_Bossfight : MonoBehaviour
             currentVoiceLine = clipToPlay; 
         }
         //Substitles
-        if (PlayerPrefs.HasKey("subtitles") && !string.IsNullOrEmpty(subtitleText))
+        if (PlayerPrefs.HasKey("Subtitles") && clipToPlay != null && !string.IsNullOrEmpty(subtitleText))
         {
             subtitlesManager.Write(subtitleText, clipToPlay.clip.length);
         }
@@ -320,6 +320,7 @@ public class Mole_Bossfight : MonoBehaviour
         StartCoroutine(SliderFillUp());
         pussyModeGameObject.SetActive(pussyModeActive);
         playerHealth.StartHPUI();
+        timeBossLastDamage = globalTimer;
         if (PlayerPrefs.HasKey("moleStart"))
         {
             if (PlayerPrefs.GetInt("moleStart") != 0)
@@ -343,8 +344,7 @@ public class Mole_Bossfight : MonoBehaviour
 
     public IEnumerator ChangePhase()
     {
-        animator.SetBool("isInvincible", false);
-        bossInvincible = true;
+        animator.SetBool("isInvincible", true);
         bossInvincible = true;
         playerHealth.PlayerInvincible = true;
         canAttack = false;
@@ -375,19 +375,17 @@ public class Mole_Bossfight : MonoBehaviour
         StartCoroutine(PlatformFadeOut(1));
         rb.angularVelocity = 0;
         float waitTime = 0;
-        if (PlayerPrefs.HasKey("PussyMode"))
+        if (pussyModeActive)
         {
             VoiceLinesManager(VoiceLinesEnum.voiceLineDeathPussyMode);
             waitTime = vlBossDeathPussy.clip.length;
-            VoiceLinesManager(VoiceLinesEnum.voiceLineDeathPussyMode);
-            PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Brecus");
+            PlayerPrefs.SetString("BeatenWithAPussyMode_Mole", "real");
         }
         else
         {
             VoiceLinesManager(VoiceLinesEnum.voiceLineDeathNormal);
             waitTime = vlBossDeathNormal.clip.length;
-            VoiceLinesManager(VoiceLinesEnum.voiceLineDeathNormal);
-            PlayerPrefs.SetString("BeatenWithAPussyMode_Brecus", "real");
+            PlayerPrefs.DeleteKey("BeatenWithAPussyMode_Mole");
         }
         StartCoroutine(FadeOutCoroutine(waitTimeToTransitionToCutscene - waitTime));
         PlayerPrefs.Save();
@@ -859,6 +857,7 @@ public class Mole_Bossfight : MonoBehaviour
         {
             bossHP -= 15;
             bossInvincible = true;
+            timeBossLastDamage = globalTimer;
             ChangeSpriteInvincible(true);
         }
         hpSlider.value = bossHP;

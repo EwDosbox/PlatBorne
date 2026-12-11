@@ -14,7 +14,7 @@ public class Level_Move : MonoBehaviour
         if (other.tag == "Player" && leftTheZone)
         {
             Debug.Log("Switching scene");
-            leftTheZone = true;
+            leftTheZone = false;
             transitionAnim.SetTrigger("Fade_End");
             yield return new WaitForSeconds(0.99f);
             SceneManager.LoadScene(sceneName);

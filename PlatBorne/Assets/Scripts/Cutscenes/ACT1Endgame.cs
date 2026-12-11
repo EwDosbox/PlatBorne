@@ -41,6 +41,7 @@ class EndgameCutscene : MonoBehaviour
         }
         else if (i == 3)
         {
+            i++;
             StartCoroutine(FadeOutCanvas(canvasText, 2));
             StartCoroutine(Wait(3));
         }

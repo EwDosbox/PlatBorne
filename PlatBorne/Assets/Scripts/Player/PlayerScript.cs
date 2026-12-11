@@ -55,7 +55,7 @@ public class PlayerScript : MonoBehaviour
             bossHitbox = true;
         }
     }
-    private void OnCollisionExit(Collision collision)
+    private void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Boss Hitbox"))
         {
@@ -68,6 +68,7 @@ public class PlayerScript : MonoBehaviour
         if (collision.CompareTag("Boss Hitbox Right")) bossHitboxRight = true;
         if (collision.CompareTag("Boss Hitbox Left")) bossHitboxLeft = true;
         if (collision.CompareTag("Boss Hitbox Down")) bossHitboxDown = true;
+        if (collision.CompareTag("Boss Hitbox Up")) bossHitboxUp = true;
         if (collision.CompareTag("Boss Hitbox")) bossHitbox = true;
         if (collision.CompareTag("Fall Hitbox")) touchedFallHitbox = true;        
     }
@@ -86,6 +87,8 @@ public class PlayerScript : MonoBehaviour
     }
     private void Start()
     {
+        //Static flags survive scene reloads, so clear them here
+        bossHitboxRight = bossHitboxLeft = bossHitboxUp = bossHitboxDown = bossHitbox = bossDamage = false;
         //Components
         save = FindAnyObjectByType<Saves>();
         if (save == null) Debug.LogError("ERROR: Save is Null");
@@ -168,6 +171,6 @@ public class PlayerScript : MonoBehaviour
     public void MovePlayer(float x, float y, bool resetVelocity)
     {
         transform.position = new Vector3(transform.position.x + x, transform.position.y + y, 1);
-        if (resetVelocity) rb.angularVelocity = 0;
+        if (resetVelocity) rb.velocity = Vector2.zero;
     }
 }

@@ -20,11 +20,11 @@ public class PlayerHealth : MonoBehaviour
     {
         set 
         {             
-            if (value == true && !godMode) //do not play sound when GodMode is already on
+            if (value == true) 
             {
+                if (!godMode) hunterGodMode.Play(); //do not play sound when GodMode is already on
                 PlayerPrefs.SetInt("GodMode", 69);
                 godMode = true;
-                hunterGodMode.Play();
             }
             else
             {
@@ -40,7 +40,7 @@ public class PlayerHealth : MonoBehaviour
     public bool PussyMode
     {
         set { pussyMode = value; }
-        get { return godMode;  }
+        get { return pussyMode; }
     }
     public int PlayerHP
     {

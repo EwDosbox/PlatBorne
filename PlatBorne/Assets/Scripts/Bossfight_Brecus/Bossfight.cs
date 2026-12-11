@@ -159,11 +159,11 @@ public class Bossfight : MonoBehaviour
                 playerInvincible = false;
                 invincibilityTimerPlayer = 0;
             }
-            if (!BossInvincible && PlayerScript.bossHitbox)
+            if (!BossInvincible && PlayerScript.bossHitbox && phase != 4)
             {
                 BossInvincible = true;
                 playerInvincible = true;
-                if (playerHealth.PussyMode) playerHealth.PlayerHP = 3;
+                if (pussyModeActive) playerHealth.PlayerHP = 3;
                 switch (bossHP)
                 {
                     case 60:
@@ -179,7 +179,7 @@ public class Bossfight : MonoBehaviour
                         slider.value = 20;
                         phase = 3;
                         BossDamage02.Play();
-                        if (PlayerPrefs.HasKey("Subtitles")) subtitlesManager.Write("You‘re starting to annoy me, Hunter!", BossDamage02.clip.length);
+                        if (PlayerPrefs.HasKey("Subtitles")) subtitlesManager.Write("You're starting to annoy me, Hunter!", BossDamage02.clip.length);
                         StartCoroutine(MusicManager(2));
                         break;
                     case 20:
@@ -187,7 +187,7 @@ public class Bossfight : MonoBehaviour
                         slider.value = 1;
                         StartCoroutine(MusicManager(3));
                         BossDamage03.Play();
-                        if (PlayerPrefs.HasKey("Subtitles")) subtitlesManager.Write("I‘m gonna sink you like Americans have sank our bloody delicious tea!", BossDamage03.clip.length);                        
+                        if (PlayerPrefs.HasKey("Subtitles")) subtitlesManager.Write("I'm gonna sink you like Americans have sank our bloody delicious tea!", BossDamage03.clip.length);                        
                         bossHP = 60;
                         StartCoroutine(SliderDrain());
                         phase = 4;

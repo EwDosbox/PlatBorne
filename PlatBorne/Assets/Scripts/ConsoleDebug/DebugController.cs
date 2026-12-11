@@ -2,7 +2,6 @@ using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -270,7 +269,6 @@ public class DebugController : MonoBehaviour
                 if (cmdObj is DebugCommand cmdNoArg)
                 {
                     cmdNoArg.Invoke();
-                    CommandCorrectAnswer();
                     return;
                 }
                 else if (cmdObj is DebugCommand<string> cmdString)
@@ -278,7 +276,6 @@ public class DebugController : MonoBehaviour
                     if (properties.Length > 1)
                     {
                         cmdString.Invoke(properties[1]);
-                        CommandCorrectAnswer();
                     }
                     else
                     {
@@ -293,7 +290,6 @@ public class DebugController : MonoBehaviour
                         if (bool.TryParse(properties[1], out bool boolArg))
                         {
                             cmdBool.Invoke(boolArg);
-                            CommandCorrectAnswer();
                         }
                         else feedbackMessage = $"Invalid argument for '{inputCommand}': expected true/false.";
                     }

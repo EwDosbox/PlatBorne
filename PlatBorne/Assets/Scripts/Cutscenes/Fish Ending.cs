@@ -100,7 +100,7 @@ public class FishEnding : MonoBehaviour
 
             yield return null;
         }
-        canvasGroup.alpha = 0f;   
+        fadeshit.alpha = 0f;   
     }
 
     IEnumerator FadeInCanvas(CanvasGroup fadeshit, float time)
@@ -116,6 +116,6 @@ public class FishEnding : MonoBehaviour
 
             yield return null;
         }
-        canvasGroup.alpha = 1f;
+        fadeshit.alpha = 1f;
     }
 }

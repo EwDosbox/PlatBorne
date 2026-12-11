@@ -48,7 +48,7 @@ public class ACT2Start : MonoBehaviour
             isFinishedText = false;
             StartCoroutine(TypeWriter());
         }
-        else if (isFinishedText && i == 4) StartCoroutine(FadeOutCanvas());
+        else if (isFinishedText && i == 4) { isFinishedText = false; StartCoroutine(FadeOutCanvas()); }
     }
     IEnumerator TypeWriter()
     {

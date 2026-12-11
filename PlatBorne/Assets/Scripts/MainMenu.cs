@@ -83,13 +83,7 @@ public class MainMenu : MonoBehaviour
             SetSFXVolume();
         }
 
-        yield return new WaitForSeconds(1.1f);
-        panel.SetActive(true);
-        src.PlayOneShot(srcTwo);
-        sign.SetTrigger("SignDown");
-        text.enabled = true;
-        yield return new WaitForSeconds(0.3f);
-        text.gameObject.SetActive(true);
+        yield break;
     }
 
     public void NewGame()
@@ -198,7 +192,7 @@ public class MainMenu : MonoBehaviour
     {
         float volume = PlayerPrefs.GetFloat("MusicVolume");
         Debug.Log("Music: " + volume);
-        audioMixer.SetFloat("Music", Mathf.Log10(volume) * 20);
+        audioMixer.SetFloat("Music", Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20);
         musicSlider.value = volume;
         PlayerPrefs.SetFloat("MusicVolume", volume);
     }
@@ -208,7 +202,7 @@ public class MainMenu : MonoBehaviour
     {
         float volume = PlayerPrefs.GetFloat("SFXvolume");
         Debug.Log("SFX: " + volume);
-        audioMixer.SetFloat("SFX", Mathf.Log10(volume) * 20);
+        audioMixer.SetFloat("SFX", Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20);
         sfxSlider.value = volume;
         PlayerPrefs.SetFloat("SFXvolume", volume);
     }

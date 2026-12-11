@@ -55,8 +55,9 @@ class ACT2Cutscene_EndGameStats: MonoBehaviour
                 StartCoroutine("TypeWriterData");
             }
         }
-        else
+        else if (i == numberOfStrings)
         {
+            i++;
             StartCoroutine(FadeOutCanvas(canvasGroup, 2));
         }
         if (Input.anyKeyDown) SceneManager.LoadScene("MainMenu");

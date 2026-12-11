@@ -10,7 +10,7 @@ public class LevelBirmingham : MonoBehaviour
     void Start()
     {
         PlayerPrefs.SetString("Level", "birmingham");
-        levelTimer.Equals(save.TimerLoad(3));
+        levelTimer = save.TimerLoad(3);
     }
 
     void Update()

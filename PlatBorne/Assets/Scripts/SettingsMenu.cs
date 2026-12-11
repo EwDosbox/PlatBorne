@@ -156,6 +156,7 @@ public class SettingsMenu : MonoBehaviour
     public void MMenu()
     {
         src.Play();
+        Time.timeScale = 1f;
         StartCoroutine(_MMenu());
     }
 
